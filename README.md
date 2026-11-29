@@ -20,6 +20,7 @@ URL de GitHub Pages: https://eddybrayam.github.io/tarjeta-digital/
 ## Archivos
 
 - index.html: tarjeta digital y generador QR.
-- assets/eddy-chambi.png: foto rectangular sin el marco circular.
+- assets/eddy-chambi.jpg: foto rectangular optimizada para GitHub Pages, sin el marco circular.
+- assets/eddy-chambi.png: copia PNG de alta resolución.
 - CV_Eddy_Chambi_ATS.docx: CV enlazado desde la tarjeta.
 - .nojekyll: evita procesamiento adicional de GitHub Pages.
