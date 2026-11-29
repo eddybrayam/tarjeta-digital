@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
+  <meta name="description" content="Tarjeta digital profesional de Eddy Brayam Chambi Humpiri, programador junior de backend y aplicaciones móviles en Arequipa, Perú.">
+  <title>Eddy Brayam Chambi | Tarjeta digital</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #13213a;
+      --muted: #66748a;
+      --blue: #2859d6;
+      --blue-deep: #173a9b;
+      --pale: #edf3ff;
+      --line: #e3e9f2;
+      --paper: #ffffff;
+      --green: #1b8b69;
+      --shadow: 0 28px 80px rgba(30, 56, 100, .12);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 5%, rgba(66, 117, 240, .12), transparent 29rem),
+        radial-gradient(ellipse at 91% 31%, rgba(31, 157, 139, .08), transparent 25rem),
+        #f3f6fb;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #78a0ff; outline-offset: 3px; }
+
+    .page-shell { width: min(100% - 32px, 1000px); margin: 44px auto 28px; }
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(213, 222, 236, .9);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 28px;
+      min-height: 276px;
+      padding: 34px 38px 32px;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 19%, rgba(255,255,255,.2) 0 1px, transparent 2px) 0 0 / 22px 22px,
+        linear-gradient(118deg, #234fc4 0%, #3169df 53%, #448bdd 100%);
+    }
+    .hero::after {
+      position: absolute;
+      top: -154px;
+      right: 151px;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 68px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .identity, .hero-side { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: rgba(255,255,255,.86);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #87f2c6;
+      box-shadow: 0 0 0 4px rgba(135,242,198,.15);
+      content: "";
+    }
+    h1 {
+      max-width: 580px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 780;
+      letter-spacing: -.055em;
+      line-height: 1.05;
+    }
+    .role {
+      margin: 13px 0 0;
+      color: #dfeaff;
+      font-size: clamp(1rem, 2.3vw, 1.22rem);
+      font-weight: 650;
+    }
+    .hero-intro {
+      max-width: 580px;
+      margin: 17px 0 0;
+      color: rgba(245,248,255,.84);
+      font-size: .97rem;
+      line-height: 1.65;
+    }
+    .place {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 17px;
+      color: rgba(255,255,255,.92);
+      font-size: .9rem;
+      font-weight: 620;
+    }
+    .hero-side {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+    }
+    .profile-photo {
+      display: block;
+      width: 190px;
+      height: 220px;
+      border: 4px solid rgba(255,255,255,.9);
+      border-radius: 15px;
+      object-fit: cover;
+      object-position: center top;
+      background: #edf0f5;
+      box-shadow: 0 15px 38px rgba(12, 34, 88, .25);
+    }
+
+    .contact-area { padding: 24px 38px 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .action {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--ink);
+      background: #fff;
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 720;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      cursor: pointer;
+    }
+    .action:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(34, 63, 112, .11); }
+    .action.primary { border-color: var(--blue); color: #fff; background: var(--blue); }
+    .action.primary:hover { background: var(--blue-deep); }
+    .action.soft { border-color: #d8e4ff; color: var(--blue-deep); background: #f2f6ff; }
+    .action svg, .social svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 17px;
+    }
+    .social {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 9px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: #36445b;
+      background: #fff;
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 650;
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
+    }
+    .social:hover { border-color: #b7caff; color: var(--blue-deep); background: #f7f9ff; }
+    .social .linkedin { color: #1769aa; }
+    .social .whatsapp { color: #15946b; }
+    .social .mail { color: #c14f4f; }
+    .email-line {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 0 30px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fafbfd;
+    }
+    .tab {
+      position: relative;
+      min-height: 57px;
+      padding: 0 17px;
+      border: 0;
+      color: #647188;
+      background: transparent;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] { color: var(--blue-deep); }
+    .tab[aria-selected="true"]::after {
+      position: absolute;
+      right: 16px;
+      bottom: -1px;
+      left: 16px;
+      height: 3px;
+      border-radius: 4px 4px 0 0;
+      background: var(--blue);
+      content: "";
+    }
+    .tab-panel { padding: 30px 38px 34px; }
+    .tab-panel[hidden] { display: none; }
+    .section-kicker {
+      margin: 0 0 9px;
+      color: var(--blue);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -.03em;
+    }
+    .lead {
+      max-width: 760px;
+      margin: 11px 0 0;
+      color: #4f5d72;
+      font-size: .98rem;
+      line-height: 1.75;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+    .info-card {
+      padding: 18px 19px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fbfcfe;
+    }
+    .info-card h3 { margin: 0; font-size: 1rem; letter-spacing: -.015em; }
+    .info-card .meta { margin: 7px 0 0; color: var(--blue-deep); font-size: .86rem; font-weight: 650; }
+    .info-card p:last-child { margin: 10px 0 0; color: #59677a; font-size: .9rem; line-height: 1.62; }
+    .timeline { display: grid; gap: 15px; margin-top: 22px; }
+    .job {
+      position: relative;
+      padding: 20px 22px 20px 25px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(135deg, #fff, #fbfcff);
+    }
+    .job::before {
+      position: absolute;
+      top: 23px;
+      bottom: 23px;
+      left: 0;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: var(--blue);
+      content: "";
+    }
+    .job-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+    .job h3 { margin: 0; font-size: 1.03rem; }
+    .job time { color: var(--muted); font-size: .83rem; font-weight: 650; }
+    .job-role { margin: 7px 0 0; color: var(--blue-deep); font-size: .9rem; font-weight: 700; }
+    .job ul { display: grid; gap: 7px; margin: 13px 0 0; padding-left: 20px; color: #56647a; font-size: .92rem; line-height: 1.55; }
+    .skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 23px; }
+    .skill-group { padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: #fbfcff; }
+    .skill-group h3 { margin: 0 0 13px; font-size: .94rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 7px 10px;
+      border: 1px solid #e0e8f8;
+      border-radius: 999px;
+      color: #38517f;
+      background: #f1f5ff;
+      font-size: .83rem;
+      font-weight: 620;
+    }
+    .certificate {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 16px;
+      padding: 17px 19px;
+      border: 1px solid #dce9e5;
+      border-radius: 16px;
+      background: #f7fcfa;
+    }
+    .certificate-mark {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 11px;
+      color: #147657;
+      background: #e3f5ef;
+      font-size: 1.1rem;
+    }
+    .certificate h3 { margin: 1px 0 0; font-size: .94rem; }
+    .certificate p { margin: 5px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+
+    .qr-section {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 26px;
+      margin: 0 38px 30px;
+      padding: 20px 22px;
+      border: 1px solid #dce5f4;
+      border-radius: 18px;
+      background: linear-gradient(110deg, #f5f8ff, #fbfdff);
+    }
+    .qr-copy h2 { font-size: 1.05rem; }
+    .qr-copy p { max-width: 530px; margin: 7px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+    .qr-actions { display: flex; align-items: center; gap: 15px; }
+    #qr-canvas { display: grid; width: 100px; height: 100px; place-items: center; border: 1px solid #e5ebf5; border-radius: 12px; background: #fff; }
+    #qr-canvas svg { display: block; width: 86px; height: 86px; }
+    .qr-error { color: #9e3636; font-size: .82rem; }
+    .qr-actions .action { min-height: 42px; padding: 0 13px; font-size: .83rem; }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      padding: 0 38px 26px;
+      color: #7c8798;
+      font-size: .79rem;
+    }
+    .footer a { color: #52688d; text-decoration: none; }
+    .footer a:hover { color: var(--blue); text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .page-shell { width: min(100% - 20px, 560px); margin: 18px auto; }
+      .card { border-radius: 22px; }
+      .hero { grid-template-columns: 1fr; gap: 17px; padding: 28px 24px 26px; text-align: center; }
+      .hero::after { right: -5px; }
+      .desktop-break { display: none; }
+      .eyebrow { margin-bottom: 15px; }
+      .hero-intro { margin-right: auto; margin-left: auto; font-size: .94rem; }
+      .place { margin-top: 14px; }
+      .hero-side { grid-row: 1; }
+      .profile-photo { width: 106px; height: 118px; border-width: 3px; border-radius: 12px; }
+      .identity { grid-row: 2; }
+      .contact-area { padding: 20px 20px 19px; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .action { padding: 0 11px; font-size: .86rem; }
+      .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .social { justify-content: center; padding: 0 8px; font-size: .8rem; }
+      .social svg { width: 16px; height: 16px; }
+      .tabs { justify-content: space-around; padding: 0 10px; }
+      .tab { min-height: 52px; padding: 0 10px; font-size: .83rem; }
+      .tab[aria-selected="true"]::after { right: 9px; left: 9px; }
+      .tab-panel { padding: 25px 21px 27px; }
+      .info-grid, .skill-groups { grid-template-columns: 1fr; gap: 11px; margin-top: 19px; }
+      .job { padding: 17px 16px 17px 20px; }
+      .job-top { display: block; }
+      .job time { display: block; margin-top: 6px; }
+      .qr-section { grid-template-columns: 1fr; gap: 17px; margin: 0 20px 22px; padding: 17px; }
+      .qr-actions { justify-content: space-between; }
+      .footer { padding: 0 20px 22px; font-size: .76rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <article class="card">
+      <header class="hero">
+        <div class="identity">
+          <p class="eyebrow">Tarjeta digital profesional</p>
+          <h1>Eddy Brayam<br class="desktop-break"> Chambi Humpiri</h1>
+          <p class="role">Programador junior · Backend y aplicaciones móviles</p>
+          <p class="hero-intro">Estudiante de Diseño y Desarrollo de Software en Tecsup. Me interesa construir soluciones útiles con tecnologías web, servicios backend y aplicaciones Android.</p>
+          <span class="place">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.8"/></svg>
+            Arequipa, Perú
+          </span>
+        </div>
+        <div class="hero-side">
+          <img class="profile-photo" src="assets/eddy-chambi.png" alt="Eddy Brayam Chambi Humpiri">
+        </div>
+      </header>
+
+      <section class="contact-area" aria-label="Contacto">
+        <div class="actions">
+          <a class="action primary" href="https://wa.me/51934174407?text=Hola%20Eddy%2C%20vi%20tu%20tarjeta%20digital." target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-3.9a8.2 8.2 0 1 1 15.1-4.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.2-.4.4-.4.7-.4h.4c.1 0 .3 0 .4.3l.6 1.4c.1.2.1.4 0 .5l-.5.6c-.2.2-.2.3 0 .6.3.5.8 1 1.4 1.4.3.2.5.2.7 0l.6-.7c.2-.2.4-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .3-.2 1-.5 1.2-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.4-2-1.2-1.2-1.9-2.5-2.1-3.4-.1-.5.1-.9.4-1.1Z" fill="currentColor"/></svg>
+            Escribirme por WhatsApp
+          </a>
+          <button class="action soft" id="save-contact" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 20v-1.3A5.2 5.2 0 0 1 8.7 13.5h.6a5.2 5.2 0 0 1 5.2 5.2V20M18 8v7m3.5-3.5h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Guardar contacto
+          </button>
+          <a class="action" href="CV_Eddy_Chambi_ATS.docx" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 3.8h7l4 4V20H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4v4h4M8 13h7M8 16h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Descargar CV (Word)
+          </a>
+          <button class="action" id="copy-link" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M9.5 14.5 14.5 9.5M8 16l-1.2 1.2a3.4 3.4 0 0 1-4.8-4.8l4-4a3.4 3.4 0 0 1 4.8 0M16 8l1.2-1.2a3.4 3.4 0 0 1 4.8 4.8l-4 4a3.4 3.4 0 0 1-4.8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span id="copy-link-label">Copiar enlace</span>
+          </button>
+        </div>
+        <nav class="socials" aria-label="Enlaces profesionales">
+          <a class="social" href="https://www.linkedin.com/in/eddy-chambi/" target="_blank" rel="noopener noreferrer">
+            <svg class="linkedin" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.8a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.5 9.5h3.4v11H3.5v-11Zm5.5 0h3.2V11h.1c.5-.9 1.6-1.9 3.3-1.9 3.5 0 4.1 2.3 4.1 5.3v6.1h-3.4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.5H9v-11Z"/></svg>
+            LinkedIn
+          </a>
+          <a class="social whatsapp" href="https://wa.me/51934174407" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-3.9a8.2 8.2 0 1 1 15.1-4.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.2-.4.4-.4.7-.4h.4c.1 0 .3 0 .4.3l.6 1.4c.1.2.1.4 0 .5l-.5.6c-.2.2-.2.3 0 .6.3.5.8 1 1.4 1.4.3.2.5.2.7 0l.6-.7c.2-.2.4-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .3-.2 1-.5 1.2-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.4-2-1.2-1.2-1.9-2.5-2.1-3.4-.1-.5.1-.9.4-1.1Z" fill="currentColor"/></svg>
+            WhatsApp
+          </a>
+          <a class="social" href="mailto:kcbrayam@gmail.com">
+            <svg class="mail" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m5 7 7 5.5L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Correo
+          </a>
+        </nav>
+        <p class="email-line">También puedes escribirme a <a href="mailto:kcbrayam@gmail.com">kcbrayam@gmail.com</a></p>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Información profesional">
+        <button class="tab" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile">Perfil</button>
+        <button class="tab" id="tab-experience" type="button" role="tab" aria-selected="false" aria-controls="panel-experience" tabindex="-1">Experiencia</button>
+        <button class="tab" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1">Habilidades</button>
+      </div>
+
+      <section class="tab-panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile">
+        <p class="section-kicker">Sobre mí</p>
+        <h2>Desarrollo con enfoque práctico</h2>
+        <p class="lead">Estudiante de sexto semestre de Diseño y Desarrollo de Software en Tecsup, con experiencia en desarrollo backend para comercio electrónico y en aplicaciones móviles. Trabajo con TypeScript, Node.js, PostgreSQL, Kotlin y Jetpack Compose; me gusta resolver problemas con claridad y seguir fortaleciendo mis habilidades técnicas.</p>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Diseño y Desarrollo de Software</h3>
+            <p class="meta">Tecsup · 2024 – Actualidad</p>
+            <p>Estudiante de sexto semestre en Arequipa.</p>
+          </article>
+          <article class="info-card">
+            <h3>Scrum Fundamentals Certified</h3>
+            <p class="meta">SCRUMstudy · Octubre de 2025</p>
+            <p>Certificación en fundamentos de Scrum.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+        <p class="section-kicker">Trayectoria</p>
+        <h2>Experiencia profesional</h2>
+        <div class="timeline">
+          <article class="job">
+            <div class="job-top"><h3>FIBERTEL</h3><time datetime="2026-01">Enero – Febrero de 2026 · Arequipa</time></div>
+            <p class="job-role">Desarrollador Backend</p>
+            <ul>
+              <li>Desarrollé una plataforma de comercio electrónico headless con React, TypeScript, Medusa.js, Node.js, PostgreSQL y Supabase.</li>
+              <li>Implementé catálogo, autenticación, carrito, lista de deseos, checkout, stock y gestión de pedidos.</li>
+              <li>Integré pagos con Izipay y Openpay, facturación electrónica, zonas de entrega y gestión de couriers.</li>
+              <li>Incorporé promociones, gestión de reclamos y un panel administrativo.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div class="job-top"><h3>FYMEG</h3><time datetime="2025-09">Septiembre – Octubre de 2025 · Juliaca</time></div>
+            <p class="job-role">Practicante del área de desarrollo de software</p>
+            <ul>
+              <li>Desarrollé una aplicación móvil en Kotlin y Jetpack Compose para gestionar los exámenes de seguridad de operarios.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+        <p class="section-kicker">Herramientas</p>
+        <h2>Tecnologías y habilidades</h2>
+        <div class="skill-groups">
+          <section class="skill-group">
+            <h3>Lenguajes y desarrollo</h3>
+            <div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">C#</span><span class="chip">SQL</span></div>
+          </section>
+          <section class="skill-group">
+            <h3>Web y backend</h3>
+            <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Medusa.js</span></div>
+          </section>
+          <section class="skill-group">
+            <h3>Aplicaciones móviles</h3>
+            <div class="chips"><span class="chip">Android</span><span class="chip">Jetpack Compose</span></div>
+          </section>
+          <section class="skill-group">
+            <h3>Datos y servicios</h3>
+            <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Izipay</span><span class="chip">Openpay</span></div>
+          </section>
+        </div>
+        <div class="certificate">
+          <div class="certificate-mark" aria-hidden="true">✓</div>
+          <div><h3>Scrum Fundamentals Certified (SFC)</h3><p>SCRUMstudy · 17 de octubre de 2025</p></div>
+        </div>
+      </section>
+
+      <section class="qr-section" aria-labelledby="qr-title">
+        <div class="qr-copy">
+          <p class="section-kicker">Comparte mi perfil</p>
+          <h2 id="qr-title">Llévate esta tarjeta</h2>
+          <p>Escanea el código para abrir esta misma página. En GitHub Pages, el QR y el enlace copiado apuntarán directamente a tu tarjeta.</p>
+        </div>
+        <div class="qr-actions">
+          <div id="qr-canvas" aria-live="polite" aria-label="Código QR de esta tarjeta"></div>
+          <button class="action soft" id="download-qr" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Descargar QR
+          </button>
+        </div>
+      </section>
+      <footer class="footer">
+        <span>Eddy Brayam Chambi Humpiri · Arequipa, Perú</span>
+        <a href="mailto:kcbrayam@gmail.com">kcbrayam@gmail.com</a>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(button, moveFocus) {
+      tabButtons.forEach((tab) => {
+        const selected = tab === button;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== button.getAttribute('aria-controls');
+      });
+      if (moveFocus) button.focus();
+    }
+
+    tabButtons.forEach((button, index) => {
+      button.addEventListener('click', () => activateTab(button, false));
+      button.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabButtons.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + tabButtons.length) % tabButtons.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabButtons.length - 1;
+        if (next !== index) {
+          event.preventDefault();
+          activateTab(tabButtons[next], true);
+        }
+      });
+    });
+
+    document.getElementById('save-contact').addEventListener('click', () => {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Chambi Humpiri;Eddy Brayam;;;',
+        'FN:Eddy Brayam Chambi Humpiri',
+        'TITLE:Programador junior | Backend y aplicaciones móviles',
+        'TEL;TYPE=CELL:+51934174407',
+        'EMAIL:kcbrayam@gmail.com',
+        'ADR;TYPE=WORK:;;Arequipa;;;Perú',
+        'URL:https://www.linkedin.com/in/eddy-chambi/',
+        'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Eddy-Chambi.vcf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('copy-link').addEventListener('click', async () => {
+      const currentUrl = new URL(window.location.href);
+      currentUrl.search = '';
+      currentUrl.hash = '';
+      const buttonLabel = document.getElementById('copy-link-label');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(currentUrl.href);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = currentUrl.href;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          document.execCommand('copy');
+          field.remove();
+        }
+        buttonLabel.textContent = 'Enlace copiado';
+        window.setTimeout(() => { buttonLabel.textContent = 'Copiar enlace'; }, 2200);
+      } catch (error) {
+        buttonLabel.textContent = 'No se pudo copiar';
+        window.setTimeout(() => { buttonLabel.textContent = 'Copiar enlace'; }, 2200);
+      }
+    });
+
+    function gfMultiply(x, y) {
+      let result = 0;
+      for (let bit = 7; bit >= 0; bit -= 1) {
+        result = ((result << 1) ^ (((result >>> 7) & 1) * 0x11d)) & 0xff;
+        result ^= ((y >>> bit) & 1) * x;
+      }
+      return result;
+    }
+
+    function reedSolomon(data, degree) {
+      let generator = [1];
+      let root = 1;
+      for (let i = 0; i < degree; i += 1) {
+        const next = new Array(generator.length + 1).fill(0);
+        for (let j = 0; j < generator.length; j += 1) {
+          next[j] ^= generator[j];
+          next[j + 1] ^= gfMultiply(generator[j], root);
+        }
+        generator = next;
+        root = gfMultiply(root, 2);
+      }
+      const remainder = data.concat(new Array(degree).fill(0));
+      for (let i = 0; i < data.length; i += 1) {
+        const factor = remainder[i];
+        if (factor !== 0) {
+          for (let j = 0; j < generator.length; j += 1) {
+            remainder[i + j] ^= gfMultiply(generator[j], factor);
+          }
+        }
+      }
+      return remainder.slice(data.length);
+    }
+
+    function makeQrSvg(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      const blocks = [
+        { version: 1, words: 19, ecc: 7 },
+        { version: 2, words: 34, ecc: 10 },
+        { version: 3, words: 55, ecc: 15 },
+        { version: 4, words: 80, ecc: 20 },
+        { version: 5, words: 108, ecc: 26 }
+      ];
+      const spec = blocks.find((item) => 4 + 8 + bytes.length * 8 <= item.words * 8);
+      if (!spec) throw new Error('La URL supera el tamaño admitido para este QR.');
+
+      const bits = [];
+      const appendBits = (value, count) => {
+        for (let i = count - 1; i >= 0; i -= 1) bits.push((value >>> i) & 1);
+      };
+      appendBits(4, 4);
+      appendBits(bytes.length, 8);
+      bytes.forEach((byte) => appendBits(byte, 8));
+      const capacity = spec.words * 8;
+      for (let i = 0; i < Math.min(4, capacity - bits.length); i += 1) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const data = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let value = 0;
+        for (let j = 0; j < 8; j += 1) value = (value << 1) | bits[i + j];
+        data.push(value);
+      }
+      let pad = 0;
+      while (data.length < spec.words) {
+        data.push(pad % 2 === 0 ? 0xec : 0x11);
+        pad += 1;
+      }
+      const codewords = data.concat(reedSolomon(data, spec.ecc));
+      const size = 17 + spec.version * 4;
+      const matrix = Array.from({ length: size }, () => new Array(size).fill(false));
+      const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+      const setFunction = (row, col, dark) => {
+        if (row >= 0 && row < size && col >= 0 && col < size) {
+          matrix[row][col] = Boolean(dark);
+          isFunction[row][col] = true;
+        }
+      };
+
+      function drawFinder(centerRow, centerCol) {
+        for (let dy = -1; dy <= 7; dy += 1) {
+          for (let dx = -1; dx <= 7; dx += 1) {
+            const row = centerRow + dy;
+            const col = centerCol + dx;
+            const inSquare = dy >= 0 && dy <= 6 && dx >= 0 && dx <= 6;
+            const dark = inSquare && (dy === 0 || dy === 6 || dx === 0 || dx === 6 || (dy >= 2 && dy <= 4 && dx >= 2 && dx <= 4));
+            setFunction(row, col, dark);
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+      for (let i = 8; i < size - 8; i += 1) {
+        setFunction(6, i, i % 2 === 0);
+        setFunction(i, 6, i % 2 === 0);
+      }
+
+      if (spec.version > 1) {
+        const centers = [6, size - 7];
+        centers.forEach((row) => centers.forEach((col) => {
+          const overlapsFinder = (row < 9 && col < 9) || (row < 9 && col >= size - 8) || (row >= size - 8 && col < 9);
+          if (!overlapsFinder) {
+            for (let dy = -2; dy <= 2; dy += 1) {
+              for (let dx = -2; dx <= 2; dx += 1) {
+                const distance = Math.max(Math.abs(dx), Math.abs(dy));
+                setFunction(row + dy, col + dx, distance !== 1);
+              }
+            }
+          }
+        }));
+      }
+
+      const formatValue = (() => {
+        const dataValue = 8;
+        let remainder = dataValue << 10;
+        for (let i = 14; i >= 10; i -= 1) {
+          if (((remainder >>> i) & 1) !== 0) remainder ^= 0x537 << (i - 10);
+        }
+        return ((dataValue << 10) | remainder) ^ 0x5412;
+      })();
+      function drawFormat() {
+        for (let i = 0; i <= 5; i += 1) setFunction(i, 8, ((formatValue >>> i) & 1) !== 0);
+        setFunction(7, 8, ((formatValue >>> 6) & 1) !== 0);
+        setFunction(8, 8, ((formatValue >>> 7) & 1) !== 0);
+        setFunction(8, 7, ((formatValue >>> 8) & 1) !== 0);
+        for (let i = 9; i < 15; i += 1) setFunction(8, 14 - i, ((formatValue >>> i) & 1) !== 0);
+        for (let i = 0; i < 8; i += 1) setFunction(8, size - 1 - i, ((formatValue >>> i) & 1) !== 0);
+        for (let i = 8; i < 15; i += 1) setFunction(size - 15 + i, 8, ((formatValue >>> i) & 1) !== 0);
+        setFunction(size - 8, 8, true);
+      }
+      drawFormat();
+
+      let bitIndex = 0;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        const upward = ((right + 1) & 2) === 0;
+        for (let vertical = 0; vertical < size; vertical += 1) {
+          const row = upward ? size - 1 - vertical : vertical;
+          for (let offset = 0; offset < 2; offset += 1) {
+            const col = right - offset;
+            if (!isFunction[row][col]) {
+              const byte = codewords[Math.floor(bitIndex / 8)] || 0;
+              const rawBit = bitIndex < codewords.length * 8 ? ((byte >>> (7 - (bitIndex % 8))) & 1) !== 0 : false;
+              matrix[row][col] = rawBit !== ((row + col) % 2 === 0);
+              bitIndex += 1;
+            }
+          }
+        }
+      }
+      drawFormat();
+
+      const border = 4;
+      const dimension = size + border * 2;
+      let path = '';
+      for (let row = 0; row < size; row += 1) {
+        for (let col = 0; col < size; col += 1) {
+          if (matrix[row][col]) path += 'M' + (col + border) + ' ' + (row + border) + 'h1v1h-1z';
+        }
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dimension + ' ' + dimension + '" role="img" aria-label="Código QR para abrir esta tarjeta"><rect width="' + dimension + '" height="' + dimension + '" fill="#fff"/><path d="' + path + '" fill="#13213a"/></svg>';
+    }
+
+    const qrContainer = document.getElementById('qr-canvas');
+    let qrMarkup = '';
+    try {
+      const currentUrl = new URL(window.location.href);
+      currentUrl.search = '';
+      currentUrl.hash = '';
+      qrMarkup = makeQrSvg(currentUrl.href);
+      qrContainer.innerHTML = qrMarkup;
+    } catch (error) {
+      qrContainer.innerHTML = '<span class="qr-error">No se pudo generar el QR</span>';
+      document.getElementById('download-qr').disabled = true;
+    }
+
+    document.getElementById('download-qr').addEventListener('click', () => {
+      if (!qrMarkup) return;
+      const blob = new Blob([qrMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'QR-Eddy-Chambi.svg';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
